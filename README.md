@@ -1,41 +1,42 @@
-Radiant Html Tags Extension
-===
+# HTML Tags
 
-About
----
+A Radius tag for each HTML element, for
+[Radiant CMS](https://github.com/radiant/radiant). This is
+[radiant-html_tags-extension](https://github.com/jomz/radiant-html_tags-extension)
+1.0.0 for Radiant on Rails 8, as the gem `radiant_html_tags`. The old code is in
+`legacy/`.
 
-An extension for [Radiant CMS][radiant] by [Benny Degezelle][jomz] that allows you to chain html- and radius-tags.
+    gem "radiant_html_tags", github: "dsatch/radiant-html_tags-extension", branch: "rails8"
+
+## Usage
+
+The tags can be chained with others, so
 
     <h1><r:title /></h1>
-
-can be written as
-    
-    <r:h1:title/>
-
-Or
-
     <ul>
-      <r:children:each>
-        <li><r:link/></li>
-      </r:children:each>
+      <r:children:each><li><r:link /></li></r:children:each>
     </ul>
 
 can be written as
 
+    <r:h1:title />
     <r:ul:children:each:li:link />
 
+In a chain, attributes go to the last tag. The elements are listed in
+`app/models/radiant_html_tags/element_tags.rb`.
 
-Tested on Radiant 1.0.0.rc2, but should work for older versions
+## Changes from the old extension
 
-Installation
----
-  
-    git clone git://github.com/jomz/radiant-html_tags-extension.git vendor/extensions/html_tags
+* `r:tbody` works. The old one was misspelt `r:tbdoy`, which still works too.
+* The tags are described in the page editor's list.
 
+As before, every element has an end tag, so `<r:br />` is `<br></br>`, which
+browsers show as two line breaks. Write `<br>` for one.
 
-###Available Tags
+As before, with the layouts extension `r:body` is this extension's, and with the
+navigation tags extension `r:nav` is its menu.
 
-Any html5 element should be support. See lib/tags.rb for a full list.
+## Tests
 
-[jomz]: http://github.com/jomz
-[radiant]: http://radiantcms.org/
+    bundle install
+    bundle exec rake
