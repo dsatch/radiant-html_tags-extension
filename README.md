@@ -40,3 +40,7 @@ navigation tags extension `r:nav` is its menu.
 
     bundle install
     bundle exec rake
+
+## Acknowledgements
+
+Benny Degezelle wrote the original. Rails 8 version by Dean Satchell.
